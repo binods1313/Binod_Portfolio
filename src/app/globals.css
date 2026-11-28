@@ -1,8 +1,43 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #05070d;
+  --foreground: #eef2ff;
+
+  /* Color hierarchy (UI-07): primary neon green, secondary white, accent soft blue, critical orange */
+  --primary: #28d17e;
+  --secondary: #f5f7fa;
+  --accent: #5eb1ff;
+  --critical: #ff8a3d;
+  --bg: #05070d;
+  --text: #eef2ff;
+  --card: #0c1118;
+  --glow: #28d17e;
+  --border: rgba(245, 247, 250, 0.08);
+  --border-strong: rgba(245, 247, 250, 0.16);
+  --muted: rgba(238, 242, 255, 0.55);
+
+  /* Motion controls */
+  --anim-speed: 1;
+  --glow-intensity: 1;
+  --motion-amount: 1;
+
+  /* 8px spacing system (UI-03) */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 48px;
+  --space-6: 64px;
+  --space-7: 96px;
+  --space-8: 128px;
+
+  /* Layout */
+  --max-content: 1400px;
+  --max-text: 720px;
+  --radius: 16px;
+  --radius-sm: 12px;
+  --radius-pill: 999px;
 }
 
 @theme inline {
@@ -12,15 +47,168 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--primary) 35%, transparent);
+}
+
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--primary) 25%, #1a1f27); border-radius: 8px; }
+
+/* ---------- Glass surfaces ---------- */
+.glass {
+  background: color-mix(in srgb, var(--card) 72%, transparent);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.glass-strong {
+  background: color-mix(in srgb, var(--card) 92%, transparent);
+  backdrop-filter: blur(24px);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+}
+
+/* ---------- Typography scale (UI-02) ---------- */
+.display-1 {
+  font-size: clamp(2.75rem, 7vw, 5.5rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+.display-2 {
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+.heading {
+  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  color: var(--primary);
+}
+.body-lg { font-size: 1.125rem; color: var(--muted); }
+.body { font-size: 0.9375rem; color: var(--muted); }
+.caption { font-size: 0.8125rem; color: var(--muted); }
+
+/* ---------- Layout helpers (UI-03) ---------- */
+.container-1400 {
+  width: 100%;
+  max-width: var(--max-content);
+  margin-inline: auto;
+  padding-inline: var(--space-4);
+}
+@media (max-width: 640px) {
+  .container-1400 { padding-inline: var(--space-3); }
+}
+.section-pad {
+  padding-block: var(--space-7);
+}
+@media (max-width: 768px) {
+  .section-pad { padding-block: var(--space-6); }
+}
+.section-head {
+  max-width: var(--max-text);
+  margin-inline: auto;
+  text-align: center;
+  margin-bottom: var(--space-6);
+}
+.section-head .eyebrow { margin-bottom: var(--space-2); }
+
+/* ---------- Text / glow ---------- */
+.text-gradient {
+  background: linear-gradient(120deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glow {
+  box-shadow: 0 0 calc(30px * var(--glow-intensity)) color-mix(in srgb, var(--glow) 30%, transparent);
+}
+
+.ambient {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(50rem 50rem at 20% 15%, color-mix(in srgb, var(--primary) 8%, transparent), transparent 60%),
+    radial-gradient(42rem 42rem at 85% 25%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 60%),
+    radial-gradient(36rem 36rem at 60% 90%, color-mix(in srgb, var(--critical) 5%, transparent), transparent 60%);
+  animation: ambientDrift 28s ease-in-out infinite;
+}
+
+@keyframes ambientDrift {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+@keyframes heartbeatPulse {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--glow) 50%, transparent); }
+  50% { box-shadow: 0 0 0 12px transparent; }
+}
+.heartbeat { animation: heartbeatPulse 2.6s ease-in-out infinite; }
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.floaty { animation: floaty 7s ease-in-out infinite; }
+
+.font-display {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+/* ---------- Motion polish (UI-09) ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Mobile refinement (UI-08) ---------- */
+@media (max-width: 640px) {
+  .display-1 { letter-spacing: -0.02em; }
+  .container-1400 { padding-inline: var(--space-3); }
+  .section-pad { padding-block: var(--space-6); }
+  /* prevent any horizontal overflow from 3D canvases / wide grids */
+  .glass, .glass-strong { border-radius: var(--radius-sm); }
+  .hero-ctas { width: 100%; flex-direction: column; }
+  .hero-ctas a { width: 100%; text-align: center; }
 }
